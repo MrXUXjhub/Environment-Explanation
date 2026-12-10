@@ -6,7 +6,7 @@
 
 This repository contains the source code used to model and interpret experienced greenspace exposure in bike-sharing travel using **XGBoost** and **Explainable Artificial Intelligence (XAI)** techniques.
 
-The workflow also includes OLS, Random Forest, CatBoost, LightGBM and LSTM for model comparison. Each model has a standalone Python file. SHAP and PDP are combined in one file. Data paths, target variables and model parameters are set at the top of each script.
+The workflow also includes OLS, Random Forest, CatBoost, LightGBM and LSTM for model comparison. Each model has a standalone Python file. SHAP and PDP are combined in one file. Data paths, target variables and model parameters are set at the top of each script. The model scripts follow the same direct sequence: read the CSV, select variables, split by time, train and evaluate.
 
 The workflow includes:
 
@@ -113,7 +113,7 @@ The predictor names and order are listed in `FEATURES` at the top of each script
 └── requirements.txt
 ```
 
-Place the local hourly table at `data/GE.csv`. Each Python file runs independently; it does not import another script from this repository. Model outputs are saved under `results/<model>/`, and explanations under `results/SHAP_PDP/<model>/`.
+Place the local hourly table at `data/GE.csv`, with `date` and `Hour of Day` columns for time ordering. Each Python file runs independently; it does not import another script from this repository. Model outputs are saved under `results/<model>/`, and explanations under `results/SHAP_PDP/<model>/`.
 
 ---
 
@@ -220,12 +220,6 @@ Set `MODEL_NAME` in `SHAP_PDP.py` to select a fitted table model, and edit `TARG
 The repository provides the workflow for model fitting, evaluation and interpretation, subject to access to the prepared hourly data from the corresponding sources.
 
 Input formatting is described in [data/README.md](data/README.md). All model scripts use the same predictor order and chronological splitting rules. Saved outputs include metrics, row-level predictions, cross-validation results and fitted models. Table-model files also contain the training background used for SHAP and PDP.
-
-To check the input and eligible sample counts without fitting a model:
-
-```bash
-python XGBoost.py --check-only
-```
 
 GitHub Actions checks the syntax of the seven Python files.
 

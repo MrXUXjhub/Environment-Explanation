@@ -17,7 +17,6 @@ if __name__ == '__main__' and sys.platform == 'darwin' and os.environ.get('GE_OP
         os.execve(sys.executable, [sys.executable, *sys.argv], env)
 os.environ.setdefault('MPLCONFIGDIR', str(Path(__file__).resolve().parent / '.cache/matplotlib'))
 
-import hashlib
 import json
 import joblib
 import numpy as np
@@ -318,8 +317,7 @@ def main():
             'features': FEATURES, 'explained_rows': len(X), 'expected_value': baseline,
             'shap_method': method, 'explicit_shap_background_rows': background_n,
             'max_additivity_error': error, 'PDP_background_rows': len(X), 'pairs': pairs,
-            'PDP_color_limits': limits, 'confidence_intervals': False,
-            'data_sha256': package['data_sha256']}, indent=2), encoding='utf-8')
+            'PDP_color_limits': limits, 'confidence_intervals': False}, indent=2), encoding='utf-8')
         print(target, 'SHAP/PDP complete; no model was refitted.', flush=True)
 
 

@@ -115,16 +115,13 @@ python SHAP_PDP.py
 解释过程不会重新训练模型。修改 `MODEL_NAME` 可选择 OLS、RF、CatBoost、LightGBM 或 XGBoost。
 `TARGETS`、`TOP_N`、`GRID_POINTS` 分别控制目标、展示变量数量和 PDP 网格数。
 
+每个模型按“直接读取 CSV → 选择变量 → 按时间划分 → 训练和评价”的顺序编写。
+时间列统一使用 `date` 和 `Hour of Day`。
+
 ## 可重复性
 
 各模型文件采用相同的变量顺序和时间划分规则，结果保存模型、指标、逐行预测和交叉验证分数。
 表格模型文件同时保存用于解释的训练背景。
-
-仅检查输入和有效样本数、不训练模型：
-
-```bash
-python XGBoost.py --check-only
-```
 
 GitHub Actions 检查七个文件的 Python 语法。
 
